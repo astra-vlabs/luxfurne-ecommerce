@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Keep transactional / account pages out of the index
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /track/
+
+Sitemap: https://lifestyle-centre-furniture.astraminds.co.zw/sitemap.xml

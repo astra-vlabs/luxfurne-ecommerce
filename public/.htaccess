@@ -1,0 +1,90 @@
+# ==========================================================================
+# Lifestyle Centre Furniture — Apache configuration
+# Canonical domain: https://lifestyle-centre-furniture.astraminds.co.zw
+# ==========================================================================
+
+# --- Disable directory / file browsing -----------------------------------
+Options -Indexes
+Options +FollowSymLinks
+
+# --- Default character set ------------------------------------------------
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- Force HTTPS --------------------------------------------------------
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # --- Redirect www -> non-www (the canonical host) ----------------------
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # --- SPA fallback: serve index.html for client-side routes -------------
+  # Real files and directories are served as-is; everything else hits the app.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# --- Custom 404 handling --------------------------------------------------
+# Unmatched routes fall through to the SPA, which renders its NotFound page.
+ErrorDocument 404 /index.html
+
+# --- Protect sensitive files ----------------------------------------------
+<FilesMatch "(^\.|\.(env|ini|log|sh|bak|config|json|lock|md|map)$|^(package\.json|package-lock\.json|tsconfig.*\.json|vite\.config\.ts))">
+  Require all denied
+</FilesMatch>
+
+# Explicitly block dotfiles such as .htaccess, .git, .env
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# --- Gzip / Deflate compression ------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml \
+    application/javascript application/x-javascript application/json \
+    application/xml application/rss+xml image/svg+xml \
+    application/vnd.ms-fontobject application/x-font-ttf font/opentype
+</IfModule>
+
+# --- Browser caching for static assets -----------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType application/xml           "access plus 0 seconds"
+
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 year"
+  ExpiresByType application/x-javascript  "access plus 1 year"
+
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/gif                 "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+
+  ExpiresByType font/otf                  "access plus 1 year"
+  ExpiresByType font/ttf                  "access plus 1 year"
+  ExpiresByType font/woff                 "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType application/font-woff     "access plus 1 year"
+  ExpiresByType application/vnd.ms-fontobject "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Long-lived cache for fingerprinted build assets
+  <FilesMatch "\.(css|js|webp|jpg|jpeg|png|gif|svg|ico|woff2?|ttf|otf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Never cache the app shell so deploys are picked up immediately
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

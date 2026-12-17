@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Uber Move";
+  src: url("/Uber-Font/UberMoveMedium.otf") format("opentype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Uber Move";
+  src: url("/Uber-Font/UberMoveBold.otf") format("opentype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-lime: #86090a;
+  --color-lime-soft: #e8a0a1;
+  --color-ink: #17181f;
+  --font-display: "Uber Move", sans-serif;
+  --font-body: "Uber Move", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+/* Display text uses the Bold cut */
+.font-display {
+  font-weight: 700;
+}
+
+/* The accent is dark — anything filled with it defaults to white text */
+.bg-lime,
+.hover\:bg-lime:hover {
+  color: #ffffff;
+}
+
+/* Concave corner pieces that join white notch cards to rounded images.
+   Named after the image corner the notch is anchored to. */
+.curve-tl,
+.curve-tr,
+.curve-bl,
+.curve-br {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.curve-tl {
+  background: radial-gradient(circle 24px at 100% 100%, transparent 23px, #fff 24px);
+}
+.curve-tr {
+  background: radial-gradient(circle 24px at 0% 100%, transparent 23px, #fff 24px);
+}
+.curve-bl {
+  background: radial-gradient(circle 24px at 100% 0%, transparent 23px, #fff 24px);
+}
+.curve-br {
+  background: radial-gradient(circle 24px at 0% 0%, transparent 23px, #fff 24px);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}

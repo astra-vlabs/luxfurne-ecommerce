@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://lifestyle-centre-furniture.astraminds.co.zw/</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://lifestyle-centre-furniture.astraminds.co.zw/search</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lifestyle-centre-furniture.astraminds.co.zw/blog</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Products -->
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/verona-classic</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/milan-lounge</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/roma-chair</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/aurora-armchair</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/oslo-coffee-table</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/nordic-desk-set</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/bergen-dining-duo</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/blush-accent-chair</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/glass-side-table</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/linen-cloud-sofa</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/ash-gray-loveseat</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/studio-bookshelf</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/product/atelier-display-unit</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Blog posts -->
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/blog/warm-minimalism</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/blog/leather-care-guide</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/blog/small-space-big-style</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lifestyle-centre-furniture.astraminds.co.zw/blog/crafted-to-last</loc><lastmod>2026-06-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
